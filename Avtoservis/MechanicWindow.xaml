@@ -1,0 +1,127 @@
+﻿<Window x:Class="Avtoservis.MechanicWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Окно механика"
+        Height="800" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgLight}">
+
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="{StaticResource AccentColor}" Height="80">
+            <Grid>
+                <TextBlock x:Name="txtHello" Text="Окно механика"
+                           Foreground="White" FontSize="26"
+                           VerticalAlignment="Center" Margin="25,0,0,0"/>
+                <Button Content="Выход" Width="120" Height="35"
+                        HorizontalAlignment="Right"
+                        Margin="0,0,20,0"
+                        Click="BtnExit_Click"/>
+            </Grid>
+        </Border>
+
+        <TabControl FontSize="16" Margin="10">
+
+            <TabItem Header="Мои записи">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBox x:Name="txtMechanicZapisSearch" Width="280" Margin="0,0,10,0"
+                                 ToolTip="Поиск по клиенту, услуге или авто"
+                                 TextChanged="MechanicZapisSearch_TextChanged"/>
+                        <DatePicker x:Name="dpMechanicZapisDate" Width="200" Margin="0,0,10,0"
+                                    SelectedDateChanged="MechanicZapisDate_Changed"/>
+                        <Button Content="Сбросить" Width="130" Click="BtnResetMechanicZapisFilter_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="dgZapis" Grid.Row="1" AutoGenerateColumns="False"
+                              IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Клиент" Binding="{Binding ClientName}" Width="*"/>
+                            <DataGridTextColumn Header="Услуга" Binding="{Binding Usluga}" Width="*"/>
+                            <DataGridTextColumn Header="Дата и время" Binding="{Binding Data_vremya}" Width="200"/>
+                            <DataGridTextColumn Header="Автомобиль" Binding="{Binding Avtomobil}" Width="200"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Моя зарплата">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBox x:Name="txtMechanicSalarySearch" Width="250" Margin="0,0,10,0"
+                                 ToolTip="Поиск по периоду"
+                                 TextChanged="MechanicSalarySearch_TextChanged"/>
+                        <ComboBox x:Name="cmbMechanicSalaryPeriod" Width="220" Margin="0,0,10,0"
+                                  SelectionChanged="MechanicSalaryPeriod_SelectionChanged"/>
+                        <Button Content="Сбросить" Width="130" Click="BtnResetMechanicSalaryFilter_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="dgSalary" Grid.Row="1" AutoGenerateColumns="False"
+                              IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Период" Binding="{Binding Period}" Width="200"/>
+                            <DataGridTextColumn Header="Часы работы" Binding="{Binding Chasi_raboti}" Width="150"/>
+                            <DataGridTextColumn Header="Премия" Binding="{Binding Premiya}" Width="150"/>
+                            <DataGridTextColumn Header="Ставка в час" Binding="{Binding Stavka}" Width="150"/>
+                            <DataGridTextColumn Header="Сумма" Binding="{Binding Summa}" Width="150"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="График работы">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal"
+                                HorizontalAlignment="Center"
+                                Grid.Row="0" Margin="0,0,0,10">
+                        <Button Content="◀" Width="40" Height="30" Margin="5"
+                                Click="PrevMonth_Click"/>
+                        <TextBlock x:Name="txtMonth" FontSize="22" FontWeight="Bold"
+                                   VerticalAlignment="Center" Margin="10,0"/>
+                        <Button Content="▶" Width="40" Height="30" Margin="5"
+                                Click="NextMonth_Click"/>
+                    </StackPanel>
+
+                    <UniformGrid x:Name="daysGrid" Grid.Row="1"
+                                 Columns="7" Rows="6"
+                                 HorizontalAlignment="Stretch"
+                                 VerticalAlignment="Stretch"
+                                 Margin="10"/>
+
+                    <StackPanel Grid.Row="2"
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Center"
+                                Margin="0,20,0,0">
+                        <TextBlock Text="Количество часов:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <ComboBox x:Name="cmbHour" Width="100">
+                            <ComboBoxItem Content="8"/>
+                            <ComboBoxItem Content="9"/>
+                            <ComboBoxItem Content="10"/>
+                            <ComboBoxItem Content="11"/>
+                        </ComboBox>
+                        <Button x:Name="btnAddShift"
+                                Content="Добавить смену"
+                                Width="200" Margin="15,0,0,0"
+                                Click="BtnAddShift_Click"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+    </DockPanel>
+</Window>

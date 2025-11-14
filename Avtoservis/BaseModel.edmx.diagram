@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="d9787b3d6ae643259fd04cfe8f584a98" Name="Diagram1">
+        <EntityTypeShape EntityType="user129_dbModel.AVTO_Dolznost" Width="1.5" PointX="0.75" PointY="9" />
+        <EntityTypeShape EntityType="user129_dbModel.AVTO_Graphik_raboti" Width="1.5" PointX="5.25" PointY="7.25" />
+        <EntityTypeShape EntityType="user129_dbModel.AVTO_Klient" Width="1.5" PointX="3" PointY="1" />
+        <EntityTypeShape EntityType="user129_dbModel.AVTO_Skidka" Width="1.5" PointX="0.75" PointY="1.625" />
+        <EntityTypeShape EntityType="user129_dbModel.AVTO_Sotrudnik" Width="1.5" PointX="3" PointY="7.875" />
+        <EntityTypeShape EntityType="user129_dbModel.AVTO_Usluga" Width="1.5" PointX="3" PointY="5.125" />
+        <EntityTypeShape EntityType="user129_dbModel.AVTO_Vipolnyaemaya_rabota" Width="1.5" PointX="7.5" PointY="1.5" />
+        <EntityTypeShape EntityType="user129_dbModel.AVTO_Zapis" Width="1.5" PointX="5.25" PointY="1" />
+        <EntityTypeShape EntityType="user129_dbModel.AVTO_Zarplata" Width="1.5" PointX="5.25" PointY="10" />
+        <AssociationConnector Association="user129_dbModel.FK__AVTO_Sotr__Dolzh__740F363E" />
+        <AssociationConnector Association="user129_dbModel.FK__AVTO_Grap__Sotru__0169315C" />
+        <AssociationConnector Association="user129_dbModel.FK__AVTO_Klie__Skidk__6D6238AF" />
+        <AssociationConnector Association="user129_dbModel.FK__AVTO_Zapi__ID_Kl__79C80F94" />
+        <AssociationConnector Association="user129_dbModel.FK__AVTO_Zapi__ID_So__7ABC33CD" />
+        <AssociationConnector Association="user129_dbModel.FK_AVTO_Zarplata_AVTO_Sotrudnik" />
+        <AssociationConnector Association="user129_dbModel.FK__AVTO_Zapi__ID_us__7BB05806" />
+        <AssociationConnector Association="user129_dbModel.FK__AVTO_Vipo__Zapis__7E8CC4B1" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

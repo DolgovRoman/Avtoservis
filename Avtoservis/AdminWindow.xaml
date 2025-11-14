@@ -1,0 +1,217 @@
+﻿<Window x:Class="Avtoservis.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Окно администратора"
+        Height="800" Width="1300"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgLight}">
+
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="{StaticResource AccentColor}" Height="80">
+            <Grid>
+                <TextBlock Text="Панель администратора" Foreground="White"
+                           FontSize="26" VerticalAlignment="Center" Margin="25,0,0,0"/>
+                <Button Content="Выход" Width="120" Height="35"
+                        HorizontalAlignment="Right" Margin="0,0,20,0"
+                        Click="BtnExit_Click"/>
+            </Grid>
+        </Border>
+
+        <TabControl FontSize="16" Margin="10">
+
+            <TabItem Header="Клиенты">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBox x:Name="txtClientSearch" Width="320" Margin="0,0,10,0"
+                                 ToolTip="Поиск по фамилии, имени, телефону"
+                                 TextChanged="ClientSearch_TextChanged"/>
+                        <Button Content="Очистить" Width="130" Click="BtnResetClientFilter_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="dgClients" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" Margin="0,0,0,10">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding ID_Klient}" Width="50"/>
+                            <DataGridTextColumn Header="Фамилия" Binding="{Binding Familiya}" Width="*"/>
+                            <DataGridTextColumn Header="Имя" Binding="{Binding Imya}" Width="*"/>
+                            <DataGridTextColumn Header="Телефон" Binding="{Binding Telefon}" Width="150"/>
+                            <DataGridTextColumn Header="Адрес" Binding="{Binding Adres}" Width="200"/>
+                            <DataGridTextColumn Header="Скидка" Binding="{Binding Skidka}" Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Orientation="Horizontal" Grid.Row="2" HorizontalAlignment="Center">
+                        <Button Content="Добавить" Width="150" Margin="10" Click="BtnAddClient_Click"/>
+                        <Button Content="Редактировать" Width="150" Margin="10" Click="BtnEditClient_Click"/>
+                        <Button Content="Удалить" Width="150" Margin="10" Click="BtnDeleteClient_Click"/>
+                        <Button Content="Обновить" Width="150" Margin="10" Click="BtnRefresh_Click"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Сотрудники">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBox x:Name="txtWorkerSearch" Width="280" Margin="0,0,10,0"
+                                 ToolTip="Поиск по ФИО и логину"
+                                 TextChanged="WorkerSearch_TextChanged"/>
+                        <ComboBox x:Name="cmbWorkerPositionFilter" Width="220" Margin="0,0,10,0"
+                                  SelectionChanged="WorkerFilter_SelectionChanged"/>
+                        <Button Content="Сбросить" Width="130" Click="BtnResetWorkerFilter_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="dgWorkers" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" Margin="0,0,0,10">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding ID_Sotrudnik}" Width="50"/>
+                            <DataGridTextColumn Header="Фамилия" Binding="{Binding Familiya}" Width="*"/>
+                            <DataGridTextColumn Header="Имя" Binding="{Binding Imya}" Width="*"/>
+                            <DataGridTextColumn Header="Должность" Binding="{Binding DolzhnostName}" Width="150"/>
+                            <DataGridTextColumn Header="Квалификация" Binding="{Binding Kvalifikaciya}" Width="150"/>
+                            <DataGridTextColumn Header="Ставка в час" Binding="{Binding Stavka_v_chas}" Width="100"/>
+                            <DataGridTextColumn Header="Логин" Binding="{Binding Login}" Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Orientation="Horizontal" Grid.Row="2" HorizontalAlignment="Center">
+                        <Button Content="Добавить" Width="150" Margin="10" Click="BtnAddWorker_Click"/>
+                        <Button Content="Редактировать" Width="150" Margin="10" Click="BtnEditWorker_Click"/>
+                        <Button Content="Удалить" Width="150" Margin="10" Click="BtnDeleteWorker_Click"/>
+                        <Button Content="Обновить" Width="150" Margin="10" Click="BtnRefresh_Click"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Услуги">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBox x:Name="txtServiceSearch" Width="280" Margin="0,0,10,0"
+                                 ToolTip="Поиск по названию услуги"
+                                 TextChanged="ServiceSearch_TextChanged"/>
+                        <ComboBox x:Name="cmbServicePriceFilter" Width="200" Margin="0,0,10,0"
+                                  SelectionChanged="ServiceFilter_SelectionChanged">
+                            <ComboBoxItem Content="Любая цена" IsSelected="True"/>
+                            <ComboBoxItem Content="До 1000 ₽"/>
+                            <ComboBoxItem Content="1000 - 3000 ₽"/>
+                            <ComboBoxItem Content="Более 3000 ₽"/>
+                        </ComboBox>
+                        <Button Content="Сбросить" Width="130" Click="BtnResetServiceFilter_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="dgServices" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" Margin="0,0,0,10">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding ID_Usluga}" Width="50"/>
+                            <DataGridTextColumn Header="Название" Binding="{Binding Nazvanie}" Width="*"/>
+                            <DataGridTextColumn Header="Цена" Binding="{Binding Cena}" Width="150"/>
+                            <DataGridTextColumn Header="Срок выполнения" Binding="{Binding Srok_vipolneniya}" Width="150"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Orientation="Horizontal" Grid.Row="2" HorizontalAlignment="Center">
+                        <Button Content="Добавить" Width="150" Margin="10" Click="BtnAddService_Click"/>
+                        <Button Content="Редактировать" Width="150" Margin="10" Click="BtnEditService_Click"/>
+                        <Button Content="Удалить" Width="150" Margin="10" Click="BtnDeleteService_Click"/>
+                        <Button Content="Обновить" Width="150" Margin="10" Click="BtnRefresh_Click"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Записи">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBox x:Name="txtZapisSearch" Width="280" Margin="0,0,10,0"
+                                 ToolTip="Поиск по клиенту, механику, услуге"
+                                 TextChanged="ZapisSearch_TextChanged"/>
+                        <DatePicker x:Name="dpZapisDateFilter" Width="200" Margin="0,0,10,0"
+                                    SelectedDateChanged="ZapisDateFilter_Changed"/>
+                        <Button Content="Сбросить" Width="130" Click="BtnResetZapisFilter_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="dgZapis" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" Margin="0,0,0,10">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding ID_Zapis}" Width="50"/>
+                            <DataGridTextColumn Header="Клиент" Binding="{Binding KlientName}" Width="200"/>
+                            <DataGridTextColumn Header="Механик" Binding="{Binding SotrudnikName}" Width="200"/>
+                            <DataGridTextColumn Header="Услуга" Binding="{Binding UslugaName}" Width="200"/>
+                            <DataGridTextColumn Header="Дата и время" Binding="{Binding Data_vremya}" Width="160"/>
+                            <DataGridTextColumn Header="Автомобиль" Binding="{Binding Avtomobil}" Width="200"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Orientation="Horizontal" Grid.Row="2" HorizontalAlignment="Center">
+                        <Button Content="Добавить" Width="150" Margin="10" Click="BtnAddZapis_Click"/>
+                        <Button Content="Редактировать" Width="150" Margin="10" Click="BtnEditZapis_Click"/>
+                        <Button Content="Удалить" Width="150" Margin="10" Click="BtnDeleteZapis_Click"/>
+                        <Button Content="Обновить" Width="150" Margin="10" Click="BtnRefresh_Click"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Работы">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBox x:Name="txtWorksSearch" Width="280" Margin="0,0,10,0"
+                                 ToolTip="Поиск по клиенту, машине, услуге"
+                                 TextChanged="WorksSearch_TextChanged"/>
+                        <ComboBox x:Name="cmbWorkStatusFilter" Width="200" Margin="0,0,10,0"
+                                  SelectionChanged="WorksFilter_SelectionChanged">
+                            <ComboBoxItem Content="Все статусы" IsSelected="True"/>
+                            <ComboBoxItem Content="Выполнено"/>
+                            <ComboBoxItem Content="Не выполнено"/>
+                        </ComboBox>
+                        <Button Content="Сбросить" Width="130" Click="BtnResetWorksFilter_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="dgWorks" Grid.Row="1" AutoGenerateColumns="False" Margin="0,0,0,10" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding ID_Vipolnyaemaya_rabota}" Width="60"/>
+                            <DataGridTextColumn Header="Клиент" Binding="{Binding Client}" Width="150"/>
+                            <DataGridTextColumn Header="Сотрудник" Binding="{Binding Employee}" Width="150"/>
+                            <DataGridTextColumn Header="Автомобиль" Binding="{Binding Car}" Width="150"/>
+                            <DataGridTextColumn Header="Услуга" Binding="{Binding Service}" Width="200"/>
+                            <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="120"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Orientation="Horizontal" Grid.Row="2" HorizontalAlignment="Center">
+                        <ComboBox x:Name="cmbStatus" Width="200" Margin="0,0,10,0">
+                            <ComboBoxItem Content="Выполнено"/>
+                            <ComboBoxItem Content="Не выполнено"/>
+                        </ComboBox>
+                        <Button Content="Изменить статус" Width="200" Margin="15,0,0,0" Click="BtnChangeStatus_Click"/>
+                        <Button Content="Обновить" Width="150" Margin="15,0,0,0" Click="BtnRefresh_Click"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+    </DockPanel>
+</Window>

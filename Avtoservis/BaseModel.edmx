@@ -1,0 +1,614 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="user129_dbModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="AVTO_Dolznost">
+          <Key>
+            <PropertyRef Name="ID_dolznost" />
+          </Key>
+          <Property Name="ID_dolznost" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Naimenovanie" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AVTO_Graphik_raboti">
+          <Key>
+            <PropertyRef Name="ID_Graphik_raboti" />
+          </Key>
+          <Property Name="ID_Graphik_raboti" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Sotrudnik" Type="int" Nullable="false" />
+          <Property Name="Data" Type="date" Nullable="false" />
+          <Property Name="Chasi_raboti" Type="int" />
+        </EntityType>
+        <EntityType Name="AVTO_Klient">
+          <Key>
+            <PropertyRef Name="ID_Klient" />
+          </Key>
+          <Property Name="ID_Klient" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Familiya" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Imya" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Otchestvo" Type="varchar" MaxLength="50" />
+          <Property Name="Adres" Type="varchar" MaxLength="255" />
+          <Property Name="Pasport" Type="varchar" MaxLength="50" />
+          <Property Name="Telefon" Type="varchar" MaxLength="20" />
+          <Property Name="Skidka" Type="int" />
+        </EntityType>
+        <EntityType Name="AVTO_Skidka">
+          <Key>
+            <PropertyRef Name="ID_Skidka" />
+          </Key>
+          <Property Name="ID_Skidka" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Kol_vo_v_procentah" Type="decimal" Precision="5" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AVTO_Sotrudnik">
+          <Key>
+            <PropertyRef Name="ID_Sotrudnik" />
+          </Key>
+          <Property Name="ID_Sotrudnik" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Familiya" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Imya" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Otchestvo" Type="varchar" MaxLength="50" />
+          <Property Name="Dolzhnost" Type="int" />
+          <Property Name="Kvalifikaciya" Type="varchar" MaxLength="100" />
+          <Property Name="Stavka_v_chas" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="Napravlenie_raboti" Type="varchar" MaxLength="100" />
+          <Property Name="Login" Type="varchar" MaxLength="50" />
+          <Property Name="Parol" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="AVTO_Usluga">
+          <Key>
+            <PropertyRef Name="ID_Usluga" />
+          </Key>
+          <Property Name="ID_Usluga" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nazvanie" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Cena" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="Srok_vipolneniya" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="AVTO_Vipolnyaemaya_rabota">
+          <Key>
+            <PropertyRef Name="ID_Vipolnyaemaya_rabota" />
+          </Key>
+          <Property Name="ID_Vipolnyaemaya_rabota" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Zapis" Type="int" Nullable="false" />
+          <Property Name="Status" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="AVTO_Zapis">
+          <Key>
+            <PropertyRef Name="ID_Zapis" />
+          </Key>
+          <Property Name="ID_Zapis" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ID_Klient" Type="int" Nullable="false" />
+          <Property Name="ID_Sotrudnik" Type="int" Nullable="false" />
+          <Property Name="ID_usluga" Type="int" Nullable="false" />
+          <Property Name="Data_vremya" Type="datetime" Nullable="false" />
+          <Property Name="Avtomobil" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="AVTO_Zarplata">
+          <Key>
+            <PropertyRef Name="ID_zarplata" />
+          </Key>
+          <Property Name="ID_zarplata" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Sotrudnik" Type="int" />
+          <Property Name="Chasi_raboti" Type="int" Nullable="false" />
+          <Property Name="Period" Type="varchar" MaxLength="50" />
+          <Property Name="Premiya" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="Summa" Type="decimal" Precision="10" Scale="2" />
+        </EntityType>
+        <Association Name="FK__AVTO_Grap__Sotru__0169315C">
+          <End Role="AVTO_Sotrudnik" Type="Self.AVTO_Sotrudnik" Multiplicity="1" />
+          <End Role="AVTO_Graphik_raboti" Type="Self.AVTO_Graphik_raboti" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AVTO_Sotrudnik">
+              <PropertyRef Name="ID_Sotrudnik" />
+            </Principal>
+            <Dependent Role="AVTO_Graphik_raboti">
+              <PropertyRef Name="Sotrudnik" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__AVTO_Klie__Skidk__6D6238AF">
+          <End Role="AVTO_Skidka" Type="Self.AVTO_Skidka" Multiplicity="0..1" />
+          <End Role="AVTO_Klient" Type="Self.AVTO_Klient" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AVTO_Skidka">
+              <PropertyRef Name="ID_Skidka" />
+            </Principal>
+            <Dependent Role="AVTO_Klient">
+              <PropertyRef Name="Skidka" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__AVTO_Sotr__Dolzh__740F363E">
+          <End Role="AVTO_Dolznost" Type="Self.AVTO_Dolznost" Multiplicity="0..1" />
+          <End Role="AVTO_Sotrudnik" Type="Self.AVTO_Sotrudnik" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AVTO_Dolznost">
+              <PropertyRef Name="ID_dolznost" />
+            </Principal>
+            <Dependent Role="AVTO_Sotrudnik">
+              <PropertyRef Name="Dolzhnost" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__AVTO_Vipo__Zapis__7E8CC4B1">
+          <End Role="AVTO_Zapis" Type="Self.AVTO_Zapis" Multiplicity="1" />
+          <End Role="AVTO_Vipolnyaemaya_rabota" Type="Self.AVTO_Vipolnyaemaya_rabota" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AVTO_Zapis">
+              <PropertyRef Name="ID_Zapis" />
+            </Principal>
+            <Dependent Role="AVTO_Vipolnyaemaya_rabota">
+              <PropertyRef Name="Zapis" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__AVTO_Zapi__ID_Kl__79C80F94">
+          <End Role="AVTO_Klient" Type="Self.AVTO_Klient" Multiplicity="1" />
+          <End Role="AVTO_Zapis" Type="Self.AVTO_Zapis" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AVTO_Klient">
+              <PropertyRef Name="ID_Klient" />
+            </Principal>
+            <Dependent Role="AVTO_Zapis">
+              <PropertyRef Name="ID_Klient" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__AVTO_Zapi__ID_So__7ABC33CD">
+          <End Role="AVTO_Sotrudnik" Type="Self.AVTO_Sotrudnik" Multiplicity="1" />
+          <End Role="AVTO_Zapis" Type="Self.AVTO_Zapis" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AVTO_Sotrudnik">
+              <PropertyRef Name="ID_Sotrudnik" />
+            </Principal>
+            <Dependent Role="AVTO_Zapis">
+              <PropertyRef Name="ID_Sotrudnik" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__AVTO_Zapi__ID_us__7BB05806">
+          <End Role="AVTO_Usluga" Type="Self.AVTO_Usluga" Multiplicity="1" />
+          <End Role="AVTO_Zapis" Type="Self.AVTO_Zapis" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AVTO_Usluga">
+              <PropertyRef Name="ID_Usluga" />
+            </Principal>
+            <Dependent Role="AVTO_Zapis">
+              <PropertyRef Name="ID_usluga" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AVTO_Zarplata_AVTO_Sotrudnik">
+          <End Role="AVTO_Sotrudnik" Type="Self.AVTO_Sotrudnik" Multiplicity="0..1" />
+          <End Role="AVTO_Zarplata" Type="Self.AVTO_Zarplata" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AVTO_Sotrudnik">
+              <PropertyRef Name="ID_Sotrudnik" />
+            </Principal>
+            <Dependent Role="AVTO_Zarplata">
+              <PropertyRef Name="Sotrudnik" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="user129_dbModelStoreContainer">
+          <EntitySet Name="AVTO_Dolznost" EntityType="Self.AVTO_Dolznost" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AVTO_Graphik_raboti" EntityType="Self.AVTO_Graphik_raboti" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AVTO_Klient" EntityType="Self.AVTO_Klient" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AVTO_Skidka" EntityType="Self.AVTO_Skidka" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AVTO_Sotrudnik" EntityType="Self.AVTO_Sotrudnik" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AVTO_Usluga" EntityType="Self.AVTO_Usluga" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AVTO_Vipolnyaemaya_rabota" EntityType="Self.AVTO_Vipolnyaemaya_rabota" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AVTO_Zapis" EntityType="Self.AVTO_Zapis" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AVTO_Zarplata" EntityType="Self.AVTO_Zarplata" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__AVTO_Grap__Sotru__0169315C" Association="Self.FK__AVTO_Grap__Sotru__0169315C">
+            <End Role="AVTO_Sotrudnik" EntitySet="AVTO_Sotrudnik" />
+            <End Role="AVTO_Graphik_raboti" EntitySet="AVTO_Graphik_raboti" />
+          </AssociationSet>
+          <AssociationSet Name="FK__AVTO_Klie__Skidk__6D6238AF" Association="Self.FK__AVTO_Klie__Skidk__6D6238AF">
+            <End Role="AVTO_Skidka" EntitySet="AVTO_Skidka" />
+            <End Role="AVTO_Klient" EntitySet="AVTO_Klient" />
+          </AssociationSet>
+          <AssociationSet Name="FK__AVTO_Sotr__Dolzh__740F363E" Association="Self.FK__AVTO_Sotr__Dolzh__740F363E">
+            <End Role="AVTO_Dolznost" EntitySet="AVTO_Dolznost" />
+            <End Role="AVTO_Sotrudnik" EntitySet="AVTO_Sotrudnik" />
+          </AssociationSet>
+          <AssociationSet Name="FK__AVTO_Vipo__Zapis__7E8CC4B1" Association="Self.FK__AVTO_Vipo__Zapis__7E8CC4B1">
+            <End Role="AVTO_Zapis" EntitySet="AVTO_Zapis" />
+            <End Role="AVTO_Vipolnyaemaya_rabota" EntitySet="AVTO_Vipolnyaemaya_rabota" />
+          </AssociationSet>
+          <AssociationSet Name="FK__AVTO_Zapi__ID_Kl__79C80F94" Association="Self.FK__AVTO_Zapi__ID_Kl__79C80F94">
+            <End Role="AVTO_Klient" EntitySet="AVTO_Klient" />
+            <End Role="AVTO_Zapis" EntitySet="AVTO_Zapis" />
+          </AssociationSet>
+          <AssociationSet Name="FK__AVTO_Zapi__ID_So__7ABC33CD" Association="Self.FK__AVTO_Zapi__ID_So__7ABC33CD">
+            <End Role="AVTO_Sotrudnik" EntitySet="AVTO_Sotrudnik" />
+            <End Role="AVTO_Zapis" EntitySet="AVTO_Zapis" />
+          </AssociationSet>
+          <AssociationSet Name="FK__AVTO_Zapi__ID_us__7BB05806" Association="Self.FK__AVTO_Zapi__ID_us__7BB05806">
+            <End Role="AVTO_Usluga" EntitySet="AVTO_Usluga" />
+            <End Role="AVTO_Zapis" EntitySet="AVTO_Zapis" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AVTO_Zarplata_AVTO_Sotrudnik" Association="Self.FK_AVTO_Zarplata_AVTO_Sotrudnik">
+            <End Role="AVTO_Sotrudnik" EntitySet="AVTO_Sotrudnik" />
+            <End Role="AVTO_Zarplata" EntitySet="AVTO_Zarplata" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="user129_dbModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="user129_dbEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="AVTO_Dolznost" EntityType="user129_dbModel.AVTO_Dolznost" />
+          <EntitySet Name="AVTO_Graphik_raboti" EntityType="user129_dbModel.AVTO_Graphik_raboti" />
+          <EntitySet Name="AVTO_Klient" EntityType="user129_dbModel.AVTO_Klient" />
+          <EntitySet Name="AVTO_Skidka" EntityType="user129_dbModel.AVTO_Skidka" />
+          <EntitySet Name="AVTO_Sotrudnik" EntityType="user129_dbModel.AVTO_Sotrudnik" />
+          <EntitySet Name="AVTO_Usluga" EntityType="user129_dbModel.AVTO_Usluga" />
+          <EntitySet Name="AVTO_Vipolnyaemaya_rabota" EntityType="user129_dbModel.AVTO_Vipolnyaemaya_rabota" />
+          <EntitySet Name="AVTO_Zapis" EntityType="user129_dbModel.AVTO_Zapis" />
+          <EntitySet Name="AVTO_Zarplata" EntityType="user129_dbModel.AVTO_Zarplata" />
+          <AssociationSet Name="FK__AVTO_Sotr__Dolzh__740F363E" Association="user129_dbModel.FK__AVTO_Sotr__Dolzh__740F363E">
+            <End Role="AVTO_Dolznost" EntitySet="AVTO_Dolznost" />
+            <End Role="AVTO_Sotrudnik" EntitySet="AVTO_Sotrudnik" />
+          </AssociationSet>
+          <AssociationSet Name="FK__AVTO_Grap__Sotru__0169315C" Association="user129_dbModel.FK__AVTO_Grap__Sotru__0169315C">
+            <End Role="AVTO_Sotrudnik" EntitySet="AVTO_Sotrudnik" />
+            <End Role="AVTO_Graphik_raboti" EntitySet="AVTO_Graphik_raboti" />
+          </AssociationSet>
+          <AssociationSet Name="FK__AVTO_Klie__Skidk__6D6238AF" Association="user129_dbModel.FK__AVTO_Klie__Skidk__6D6238AF">
+            <End Role="AVTO_Skidka" EntitySet="AVTO_Skidka" />
+            <End Role="AVTO_Klient" EntitySet="AVTO_Klient" />
+          </AssociationSet>
+          <AssociationSet Name="FK__AVTO_Zapi__ID_Kl__79C80F94" Association="user129_dbModel.FK__AVTO_Zapi__ID_Kl__79C80F94">
+            <End Role="AVTO_Klient" EntitySet="AVTO_Klient" />
+            <End Role="AVTO_Zapis" EntitySet="AVTO_Zapis" />
+          </AssociationSet>
+          <AssociationSet Name="FK__AVTO_Zapi__ID_So__7ABC33CD" Association="user129_dbModel.FK__AVTO_Zapi__ID_So__7ABC33CD">
+            <End Role="AVTO_Sotrudnik" EntitySet="AVTO_Sotrudnik" />
+            <End Role="AVTO_Zapis" EntitySet="AVTO_Zapis" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AVTO_Zarplata_AVTO_Sotrudnik" Association="user129_dbModel.FK_AVTO_Zarplata_AVTO_Sotrudnik">
+            <End Role="AVTO_Sotrudnik" EntitySet="AVTO_Sotrudnik" />
+            <End Role="AVTO_Zarplata" EntitySet="AVTO_Zarplata" />
+          </AssociationSet>
+          <AssociationSet Name="FK__AVTO_Zapi__ID_us__7BB05806" Association="user129_dbModel.FK__AVTO_Zapi__ID_us__7BB05806">
+            <End Role="AVTO_Usluga" EntitySet="AVTO_Usluga" />
+            <End Role="AVTO_Zapis" EntitySet="AVTO_Zapis" />
+          </AssociationSet>
+          <AssociationSet Name="FK__AVTO_Vipo__Zapis__7E8CC4B1" Association="user129_dbModel.FK__AVTO_Vipo__Zapis__7E8CC4B1">
+            <End Role="AVTO_Zapis" EntitySet="AVTO_Zapis" />
+            <End Role="AVTO_Vipolnyaemaya_rabota" EntitySet="AVTO_Vipolnyaemaya_rabota" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="AVTO_Dolznost">
+          <Key>
+            <PropertyRef Name="ID_dolznost" />
+          </Key>
+          <Property Name="ID_dolznost" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Naimenovanie" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="AVTO_Sotrudnik" Relationship="user129_dbModel.FK__AVTO_Sotr__Dolzh__740F363E" FromRole="AVTO_Dolznost" ToRole="AVTO_Sotrudnik" />
+        </EntityType>
+        <EntityType Name="AVTO_Graphik_raboti">
+          <Key>
+            <PropertyRef Name="ID_Graphik_raboti" />
+          </Key>
+          <Property Name="ID_Graphik_raboti" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Sotrudnik" Type="Int32" Nullable="false" />
+          <Property Name="Data" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Chasi_raboti" Type="Int32" />
+          <NavigationProperty Name="AVTO_Sotrudnik" Relationship="user129_dbModel.FK__AVTO_Grap__Sotru__0169315C" FromRole="AVTO_Graphik_raboti" ToRole="AVTO_Sotrudnik" />
+        </EntityType>
+        <EntityType Name="AVTO_Klient">
+          <Key>
+            <PropertyRef Name="ID_Klient" />
+          </Key>
+          <Property Name="ID_Klient" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Familiya" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Imya" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Otchestvo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Adres" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Pasport" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Telefon" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Skidka" Type="Int32" />
+          <NavigationProperty Name="AVTO_Skidka" Relationship="user129_dbModel.FK__AVTO_Klie__Skidk__6D6238AF" FromRole="AVTO_Klient" ToRole="AVTO_Skidka" />
+          <NavigationProperty Name="AVTO_Zapis" Relationship="user129_dbModel.FK__AVTO_Zapi__ID_Kl__79C80F94" FromRole="AVTO_Klient" ToRole="AVTO_Zapis" />
+        </EntityType>
+        <EntityType Name="AVTO_Skidka">
+          <Key>
+            <PropertyRef Name="ID_Skidka" />
+          </Key>
+          <Property Name="ID_Skidka" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Kol_vo_v_procentah" Type="Decimal" Nullable="false" Precision="5" Scale="2" />
+          <NavigationProperty Name="AVTO_Klient" Relationship="user129_dbModel.FK__AVTO_Klie__Skidk__6D6238AF" FromRole="AVTO_Skidka" ToRole="AVTO_Klient" />
+        </EntityType>
+        <EntityType Name="AVTO_Sotrudnik">
+          <Key>
+            <PropertyRef Name="ID_Sotrudnik" />
+          </Key>
+          <Property Name="ID_Sotrudnik" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Familiya" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Imya" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Otchestvo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Dolzhnost" Type="Int32" />
+          <Property Name="Kvalifikaciya" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Stavka_v_chas" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="Napravlenie_raboti" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Login" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Parol" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="AVTO_Dolznost" Relationship="user129_dbModel.FK__AVTO_Sotr__Dolzh__740F363E" FromRole="AVTO_Sotrudnik" ToRole="AVTO_Dolznost" />
+          <NavigationProperty Name="AVTO_Graphik_raboti" Relationship="user129_dbModel.FK__AVTO_Grap__Sotru__0169315C" FromRole="AVTO_Sotrudnik" ToRole="AVTO_Graphik_raboti" />
+          <NavigationProperty Name="AVTO_Zapis" Relationship="user129_dbModel.FK__AVTO_Zapi__ID_So__7ABC33CD" FromRole="AVTO_Sotrudnik" ToRole="AVTO_Zapis" />
+          <NavigationProperty Name="AVTO_Zarplata" Relationship="user129_dbModel.FK_AVTO_Zarplata_AVTO_Sotrudnik" FromRole="AVTO_Sotrudnik" ToRole="AVTO_Zarplata" />
+        </EntityType>
+        <EntityType Name="AVTO_Usluga">
+          <Key>
+            <PropertyRef Name="ID_Usluga" />
+          </Key>
+          <Property Name="ID_Usluga" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nazvanie" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Cena" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
+          <Property Name="Srok_vipolneniya" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="AVTO_Zapis" Relationship="user129_dbModel.FK__AVTO_Zapi__ID_us__7BB05806" FromRole="AVTO_Usluga" ToRole="AVTO_Zapis" />
+        </EntityType>
+        <EntityType Name="AVTO_Vipolnyaemaya_rabota">
+          <Key>
+            <PropertyRef Name="ID_Vipolnyaemaya_rabota" />
+          </Key>
+          <Property Name="ID_Vipolnyaemaya_rabota" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Zapis" Type="Int32" Nullable="false" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="AVTO_Zapis" Relationship="user129_dbModel.FK__AVTO_Vipo__Zapis__7E8CC4B1" FromRole="AVTO_Vipolnyaemaya_rabota" ToRole="AVTO_Zapis" />
+        </EntityType>
+        <EntityType Name="AVTO_Zapis">
+          <Key>
+            <PropertyRef Name="ID_Zapis" />
+          </Key>
+          <Property Name="ID_Zapis" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ID_Klient" Type="Int32" Nullable="false" />
+          <Property Name="ID_Sotrudnik" Type="Int32" Nullable="false" />
+          <Property Name="ID_usluga" Type="Int32" Nullable="false" />
+          <Property Name="Data_vremya" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Avtomobil" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="AVTO_Klient" Relationship="user129_dbModel.FK__AVTO_Zapi__ID_Kl__79C80F94" FromRole="AVTO_Zapis" ToRole="AVTO_Klient" />
+          <NavigationProperty Name="AVTO_Sotrudnik" Relationship="user129_dbModel.FK__AVTO_Zapi__ID_So__7ABC33CD" FromRole="AVTO_Zapis" ToRole="AVTO_Sotrudnik" />
+          <NavigationProperty Name="AVTO_Usluga" Relationship="user129_dbModel.FK__AVTO_Zapi__ID_us__7BB05806" FromRole="AVTO_Zapis" ToRole="AVTO_Usluga" />
+          <NavigationProperty Name="AVTO_Vipolnyaemaya_rabota" Relationship="user129_dbModel.FK__AVTO_Vipo__Zapis__7E8CC4B1" FromRole="AVTO_Zapis" ToRole="AVTO_Vipolnyaemaya_rabota" />
+        </EntityType>
+        <EntityType Name="AVTO_Zarplata">
+          <Key>
+            <PropertyRef Name="ID_zarplata" />
+          </Key>
+          <Property Name="ID_zarplata" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Sotrudnik" Type="Int32" />
+          <Property Name="Chasi_raboti" Type="Int32" Nullable="false" />
+          <Property Name="Period" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Premiya" Type="Decimal" Precision="10" Scale="2" />
+          <NavigationProperty Name="AVTO_Sotrudnik" Relationship="user129_dbModel.FK_AVTO_Zarplata_AVTO_Sotrudnik" FromRole="AVTO_Zarplata" ToRole="AVTO_Sotrudnik" />
+          <Property Name="Summa" Type="Decimal" Precision="10" Scale="2" />
+        </EntityType>
+        <Association Name="FK__AVTO_Sotr__Dolzh__740F363E">
+          <End Type="user129_dbModel.AVTO_Dolznost" Role="AVTO_Dolznost" Multiplicity="0..1" />
+          <End Type="user129_dbModel.AVTO_Sotrudnik" Role="AVTO_Sotrudnik" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AVTO_Dolznost">
+              <PropertyRef Name="ID_dolznost" />
+            </Principal>
+            <Dependent Role="AVTO_Sotrudnik">
+              <PropertyRef Name="Dolzhnost" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__AVTO_Grap__Sotru__0169315C">
+          <End Type="user129_dbModel.AVTO_Sotrudnik" Role="AVTO_Sotrudnik" Multiplicity="1" />
+          <End Type="user129_dbModel.AVTO_Graphik_raboti" Role="AVTO_Graphik_raboti" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AVTO_Sotrudnik">
+              <PropertyRef Name="ID_Sotrudnik" />
+            </Principal>
+            <Dependent Role="AVTO_Graphik_raboti">
+              <PropertyRef Name="Sotrudnik" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__AVTO_Klie__Skidk__6D6238AF">
+          <End Type="user129_dbModel.AVTO_Skidka" Role="AVTO_Skidka" Multiplicity="0..1" />
+          <End Type="user129_dbModel.AVTO_Klient" Role="AVTO_Klient" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AVTO_Skidka">
+              <PropertyRef Name="ID_Skidka" />
+            </Principal>
+            <Dependent Role="AVTO_Klient">
+              <PropertyRef Name="Skidka" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__AVTO_Zapi__ID_Kl__79C80F94">
+          <End Type="user129_dbModel.AVTO_Klient" Role="AVTO_Klient" Multiplicity="1" />
+          <End Type="user129_dbModel.AVTO_Zapis" Role="AVTO_Zapis" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AVTO_Klient">
+              <PropertyRef Name="ID_Klient" />
+            </Principal>
+            <Dependent Role="AVTO_Zapis">
+              <PropertyRef Name="ID_Klient" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__AVTO_Zapi__ID_So__7ABC33CD">
+          <End Type="user129_dbModel.AVTO_Sotrudnik" Role="AVTO_Sotrudnik" Multiplicity="1" />
+          <End Type="user129_dbModel.AVTO_Zapis" Role="AVTO_Zapis" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AVTO_Sotrudnik">
+              <PropertyRef Name="ID_Sotrudnik" />
+            </Principal>
+            <Dependent Role="AVTO_Zapis">
+              <PropertyRef Name="ID_Sotrudnik" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AVTO_Zarplata_AVTO_Sotrudnik">
+          <End Type="user129_dbModel.AVTO_Sotrudnik" Role="AVTO_Sotrudnik" Multiplicity="0..1" />
+          <End Type="user129_dbModel.AVTO_Zarplata" Role="AVTO_Zarplata" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AVTO_Sotrudnik">
+              <PropertyRef Name="ID_Sotrudnik" />
+            </Principal>
+            <Dependent Role="AVTO_Zarplata">
+              <PropertyRef Name="Sotrudnik" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__AVTO_Zapi__ID_us__7BB05806">
+          <End Type="user129_dbModel.AVTO_Usluga" Role="AVTO_Usluga" Multiplicity="1" />
+          <End Type="user129_dbModel.AVTO_Zapis" Role="AVTO_Zapis" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AVTO_Usluga">
+              <PropertyRef Name="ID_Usluga" />
+            </Principal>
+            <Dependent Role="AVTO_Zapis">
+              <PropertyRef Name="ID_usluga" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__AVTO_Vipo__Zapis__7E8CC4B1">
+          <End Type="user129_dbModel.AVTO_Zapis" Role="AVTO_Zapis" Multiplicity="1" />
+          <End Type="user129_dbModel.AVTO_Vipolnyaemaya_rabota" Role="AVTO_Vipolnyaemaya_rabota" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AVTO_Zapis">
+              <PropertyRef Name="ID_Zapis" />
+            </Principal>
+            <Dependent Role="AVTO_Vipolnyaemaya_rabota">
+              <PropertyRef Name="Zapis" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="user129_dbModelStoreContainer" CdmEntityContainer="user129_dbEntities">
+          <EntitySetMapping Name="AVTO_Dolznost">
+            <EntityTypeMapping TypeName="user129_dbModel.AVTO_Dolznost">
+              <MappingFragment StoreEntitySet="AVTO_Dolznost">
+                <ScalarProperty Name="Naimenovanie" ColumnName="Naimenovanie" />
+                <ScalarProperty Name="ID_dolznost" ColumnName="ID_dolznost" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AVTO_Graphik_raboti">
+            <EntityTypeMapping TypeName="user129_dbModel.AVTO_Graphik_raboti">
+              <MappingFragment StoreEntitySet="AVTO_Graphik_raboti">
+                <ScalarProperty Name="Chasi_raboti" ColumnName="Chasi_raboti" />
+                <ScalarProperty Name="Data" ColumnName="Data" />
+                <ScalarProperty Name="Sotrudnik" ColumnName="Sotrudnik" />
+                <ScalarProperty Name="ID_Graphik_raboti" ColumnName="ID_Graphik_raboti" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AVTO_Klient">
+            <EntityTypeMapping TypeName="user129_dbModel.AVTO_Klient">
+              <MappingFragment StoreEntitySet="AVTO_Klient">
+                <ScalarProperty Name="Skidka" ColumnName="Skidka" />
+                <ScalarProperty Name="Telefon" ColumnName="Telefon" />
+                <ScalarProperty Name="Pasport" ColumnName="Pasport" />
+                <ScalarProperty Name="Adres" ColumnName="Adres" />
+                <ScalarProperty Name="Otchestvo" ColumnName="Otchestvo" />
+                <ScalarProperty Name="Imya" ColumnName="Imya" />
+                <ScalarProperty Name="Familiya" ColumnName="Familiya" />
+                <ScalarProperty Name="ID_Klient" ColumnName="ID_Klient" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AVTO_Skidka">
+            <EntityTypeMapping TypeName="user129_dbModel.AVTO_Skidka">
+              <MappingFragment StoreEntitySet="AVTO_Skidka">
+                <ScalarProperty Name="Kol_vo_v_procentah" ColumnName="Kol_vo_v_procentah" />
+                <ScalarProperty Name="ID_Skidka" ColumnName="ID_Skidka" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AVTO_Sotrudnik">
+            <EntityTypeMapping TypeName="user129_dbModel.AVTO_Sotrudnik">
+              <MappingFragment StoreEntitySet="AVTO_Sotrudnik">
+                <ScalarProperty Name="Parol" ColumnName="Parol" />
+                <ScalarProperty Name="Login" ColumnName="Login" />
+                <ScalarProperty Name="Napravlenie_raboti" ColumnName="Napravlenie_raboti" />
+                <ScalarProperty Name="Stavka_v_chas" ColumnName="Stavka_v_chas" />
+                <ScalarProperty Name="Kvalifikaciya" ColumnName="Kvalifikaciya" />
+                <ScalarProperty Name="Dolzhnost" ColumnName="Dolzhnost" />
+                <ScalarProperty Name="Otchestvo" ColumnName="Otchestvo" />
+                <ScalarProperty Name="Imya" ColumnName="Imya" />
+                <ScalarProperty Name="Familiya" ColumnName="Familiya" />
+                <ScalarProperty Name="ID_Sotrudnik" ColumnName="ID_Sotrudnik" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AVTO_Usluga">
+            <EntityTypeMapping TypeName="user129_dbModel.AVTO_Usluga">
+              <MappingFragment StoreEntitySet="AVTO_Usluga">
+                <ScalarProperty Name="Srok_vipolneniya" ColumnName="Srok_vipolneniya" />
+                <ScalarProperty Name="Cena" ColumnName="Cena" />
+                <ScalarProperty Name="Nazvanie" ColumnName="Nazvanie" />
+                <ScalarProperty Name="ID_Usluga" ColumnName="ID_Usluga" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AVTO_Vipolnyaemaya_rabota">
+            <EntityTypeMapping TypeName="user129_dbModel.AVTO_Vipolnyaemaya_rabota">
+              <MappingFragment StoreEntitySet="AVTO_Vipolnyaemaya_rabota">
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Zapis" ColumnName="Zapis" />
+                <ScalarProperty Name="ID_Vipolnyaemaya_rabota" ColumnName="ID_Vipolnyaemaya_rabota" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AVTO_Zapis">
+            <EntityTypeMapping TypeName="user129_dbModel.AVTO_Zapis">
+              <MappingFragment StoreEntitySet="AVTO_Zapis">
+                <ScalarProperty Name="Avtomobil" ColumnName="Avtomobil" />
+                <ScalarProperty Name="Data_vremya" ColumnName="Data_vremya" />
+                <ScalarProperty Name="ID_usluga" ColumnName="ID_usluga" />
+                <ScalarProperty Name="ID_Sotrudnik" ColumnName="ID_Sotrudnik" />
+                <ScalarProperty Name="ID_Klient" ColumnName="ID_Klient" />
+                <ScalarProperty Name="ID_Zapis" ColumnName="ID_Zapis" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AVTO_Zarplata">
+            <EntityTypeMapping TypeName="user129_dbModel.AVTO_Zarplata">
+              <MappingFragment StoreEntitySet="AVTO_Zarplata">
+                <ScalarProperty Name="Summa" ColumnName="Summa" />
+                <ScalarProperty Name="Premiya" ColumnName="Premiya" />
+                <ScalarProperty Name="Period" ColumnName="Period" />
+                <ScalarProperty Name="Chasi_raboti" ColumnName="Chasi_raboti" />
+                <ScalarProperty Name="Sotrudnik" ColumnName="Sotrudnik" />
+                <ScalarProperty Name="ID_zarplata" ColumnName="ID_zarplata" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

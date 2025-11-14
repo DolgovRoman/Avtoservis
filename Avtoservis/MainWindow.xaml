@@ -1,0 +1,54 @@
+﻿<Window x:Class="Avtoservis.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Авторизация — Автосервис" 
+        WindowStartupLocation="CenterScreen"
+        WindowState="Normal" 
+        Height="600" Width="900" 
+        Background="{StaticResource BgLight}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="3*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Background="{StaticResource AccentColor}" 
+                    VerticalAlignment="Stretch" 
+                    HorizontalAlignment="Stretch" 
+                    MinWidth="320">
+            <Image Source="/Resources/logo.png" Width="200" Height="200" Margin="0,130,0,10" HorizontalAlignment="Center"/>
+            <TextBlock Text="АВТО-REPAIR" 
+                       Foreground="White" 
+                       FontSize="28" 
+                       FontWeight="Bold" 
+                       HorizontalAlignment="Center"/>
+            <TextBlock Text="Надежность. Качество. Скорость." 
+                       Foreground="White" 
+                       FontSize="16" 
+                       Margin="0,10,0,0" 
+                       HorizontalAlignment="Center"/>
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" 
+                    VerticalAlignment="Center" 
+                    HorizontalAlignment="Center">
+            <TextBlock Text="Вход в систему" 
+                       FontSize="26" 
+                       FontWeight="Bold"
+                       Foreground="{StaticResource TextPrimary}"
+                       Margin="0,0,0,30"
+                       HorizontalAlignment="Center"/>
+            <TextBlock Text="Логин" FontSize="16"/>
+            <TextBox x:Name="txtLogin"/>
+            <TextBlock Text="Пароль" FontSize="16"/>
+            <PasswordBox x:Name="txtPassword" />
+            <Button Content="Войти" Click="BtnLogin_Click"/>
+            <TextBlock x:Name="lblError"
+                       Foreground="Red"
+                       FontSize="14"
+                       FontWeight="Bold"
+                       Margin="0,20,0,0"
+                       HorizontalAlignment="Center"/>
+        </StackPanel>
+    </Grid>
+</Window>
